@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c12" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>Mis 12 Uvas 2027</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <path d="M16 4c1 0 2.5.4 3.5 1.5C18 6.5 16.5 6.8 15.5 6.5 15.8 5.2 16 4 16 4Z" fill="#34d399"/>
+            <path d="M16 6.5c0 1.8-.3 2.8-.6 3.5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="11.5" cy="12.5" r="3.2" fill="#a855f7"/>
+            <circle cx="16.5" cy="12.5" r="3.2" fill="#8b5cf6"/>
+            <circle cx="21" cy="13.5" r="3" fill="#7c3aed"/>
+            <circle cx="13.5" cy="17.5" r="3.2" fill="#c084fc"/>
+            <circle cx="18.8" cy="18" r="3.1" fill="#a855f7"/>
+            <circle cx="16" cy="22.8" r="3.2" fill="#9333ea"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Mis 12 Uvas <span class="brand-year">2027</span></h1>
+          <p class="brand-sub" id="header-date"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-backup" type="button" title="Respaldo y ajustes" aria-label="Respaldo y ajustes">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- View: Inicio -->
+      <section class="view active" id="view-home" aria-label="Panel principal">
+        <!-- Reminder Banner -->
+        <div class="reminder-banner hidden" id="reminder-banner" role="status">
+          <div class="reminder-icon">✨</div>
+          <div class="reminder-body">
+            <strong id="reminder-title">Hoy toca check-in</strong>
+            <span id="reminder-sub">Tómate 2 minutos para revisar tu semana.</span>
+          </div>
+          <button class="btn btn-sm btn-accent" id="btn-reminder-go" type="button">Hacer check-in</button>
+        </div>
+
+        <!-- Daily Quote -->
+        <div class="quote-card" id="quote-card">
+          <span class="quote-label">Frase del día</span>
+          <p class="quote-text" id="quote-text"></p>
+        </div>
+
+        <!-- Hero Stats Card -->
+        <section class="hero-card" aria-label="Resumen anual">
+          <div class="hero-ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
+              <circle class="ring-track" cx="70" cy="70" r="58" />
+              <circle class="ring-progress" id="hero-ring-circle" cx="70" cy="70" r="58" />
+            </svg>
+            <div class="hero-ring-center">
+              <span class="hero-percent" id="hero-percent">0%</span>
+              <span class="hero-ring-label">del año</span>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="level-badge" id="level-badge">
+              <span class="level-emoji" id="level-emoji">🌱</span>
+              <div>
+                <div class="level-name" id="level-name">Semilla</div>
+                <div class="level-xp" id="level-xp">0 XP · Nivel 1</div>
+              </div>
+            </div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-goals-count">0/12</span>
+                <span class="mini-stat-lbl">Metas</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-best-streak">0 sem</span>
+                <span class="mini-stat-lbl">Mejor racha</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-val" id="stat-checkins-count">0</span>
+                <span class="mini-stat-lbl">Check-ins</span>
+              </div>
+            </div>
+
+            <div class="next-action" id="next-action-card">
+              <span class="next-action-lbl">Siguiente acción recomendada</span>
+              <p class="next-action-text" id="next-action-text">Agrega tu primera meta para empezar tu 2027.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Goals Header -->
+        <div class="section-header">
+          <div>
+            <h2>Tus 12 Uvas</h2>
+            <p class="section-sub" id="slots-subtitle">0 de 12 espacios ocupados</p>
+          </div>
+          <button class="btn btn-primary" id="btn-add-goal-top" type="button">
+            <span>+ Agregar meta</span>
+          </button>
+        </div>
+
+        <!-- 12 Slots Grid -->
+        <div class="goals-grid" id="goals-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- View: Check-in -->
+      <section class="view" id="view-checkin" aria-label="Check-in semanal">
+        <div class="section-header">
+          <div>
+            <h2>Check-in semanal</h2>
+            <p class="section-sub" id="checkin-week-label"></p>
+          </div>
+        </div>
+
+        <div id="checkin-empty" class="empty-panel hidden">
+          <div class="empty-icon">🍇</div>
+          <h3>Aún no tienes metas</h3>
+          <p>Agrega al menos una meta para registrar tu avance semanal.</p>
+          <button class="btn btn-primary" id="btn-checkin-add-goal" type="button">+ Agregar meta</button>
+        </div>
+
+        <div id="checkin-content" class="hidden">
+          <div class="checkin-goal-pills" id="checkin-goal-pills" role="tablist"></div>
+
+          <form class="card checkin-form" id="checkin-form">
+            <div class="checkin-form-head">
+              <div class="goal-dot-title">
+                <span class="color-dot" id="ci-dot"></span>
+                <div>
+                  <h3 id="ci-goal-title">Meta</h3>
+                  <span class="meta-chip" id="ci-goal-meta"></span>
+                </div>
+              </div>
+              <span class="streak-pill" id="ci-streak-pill">🔥 0 sem</span>
+            </div>
+
+            <label class="field">
+              <span>¿Qué hice esta semana?</span>
+              <textarea id="ci-que-hice" rows="3" placeholder="Describe tus avances, pequeños o grandes..." required></textarea>
+            </label>
+
+            <label class="field">
+              <span>¿Qué me frenó?</span>
+              <textarea id="ci-que-freno" rows="2" placeholder="Distracciones, falta de tiempo, energía, dudas..."></textarea>
+            </label>
+
+            <div class="field">
+              <div class="field-row">
+                <span>Avance actual</span>
+                <strong class="range-val" id="ci-avance-val">0%</strong>
+              </div>
+              <input type="range" id="ci-avance" min="0" max="100" value="0" />
+              <div class="range-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+            </div>
+
+            <div class="field">
+              <span>Motivación (1–5)</span>
+              <div class="motivation-group" id="ci-motivation" role="radiogroup" aria-label="Motivación de 1 a 5">
+                <button type="button" class="mot-btn" data-val="1"><span>1</span><small>Baja</small></button>
+                <button type="button" class="mot-btn" data-val="2"><span>2</span><small>Regular</small></button>
+                <button type="button" class="mot-btn active" data-val="3"><span>3</span><small>Media</small></button>
+                <button type="button" class="mot-btn" data-val="4"><span>4</span><small>Alta</small></button>
+                <button type="button" class="mot-btn" data-val="5"><span>5</span><small>Máxima</small></button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Guardar check-in</button>
+          </form>
+
+          <div class="card">
+            <h3 class="card-title">Historial reciente</h3>
+            <div id="ci-history-list" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Progreso -->
+      <section class="view" id="view-progress" aria-label="Gráficas y progreso">
+        <div class="section-header">
+          <div>
+            <h2>Progreso</h2>
+            <p class="section-sub">Vista visual de tu año 2027</p>
+          </div>
+        </div>
+
+        <div id="progress-empty" class="empty-panel hidden">
+          <div class="empty-icon">📊</div>
+          <h3>Sin datos todavía</h3>
+          <p>Agrega metas y registra check-ins para ver tus anillos y barras.</p>
+          <button class="btn btn-primary" id="btn-progress-add-goal" type="button">+ Agregar meta</button>
+        </div>
+
+        <div id="progress-content" class="hidden">
+          <div class="card progress-overview-card">
+            <div class="progress-ring-box">
+              <svg class="ring-svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle class="ring-progress" id="prog-ring-circle" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="hero-ring-center">
+                <span class="hero-percent sm" id="prog-ring-percent">0%</span>
+                <span class="hero-ring-label">total</span>
+              </div>
+            </div>
+            <div class="progress-summary-lines">
+              <div><strong id="prog-avg-mot">—</strong><span>Motivación media</span></div>
+              <div><strong id="prog-milestones">0/0</strong><span>Hitos logrados</span></div>
+              <div><strong id="prog-year-elapsed">0%</strong><span>Año transcurrido</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Avance por meta</h3>
+            <div id="chart-bars-goals" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Actividad semanal (últimas 8 semanas)</h3>
+            <div id="chart-bars-weeks" class="week-chart"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>
+        </svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-view="checkin" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3 8-8"/>
+          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>
+        </svg>
+        <span>Check-in</span>
+        <span class="nav-dot hidden" id="nav-checkin-dot"></span>
+      </button>
+      <button class="nav-btn" data-view="progress" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+        </svg>
+        <span>Progreso</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Add / Edit Goal -->
+  <div class="modal-backdrop hidden" id="modal-goal-form" role="dialog" aria-modal="true" aria-labelledby="goal-form-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="goal-form-title">Agregar meta</h3>
+        <button class="icon-btn sm" type="button" data-close="modal-goal-form" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="goal-form" class="modal-body">
+        <input type="hidden" id="gf-id" />
+
+        <label class="field">
+          <span>Título de la meta *</span>
+          <input type="text" id="gf-titulo" maxlength="80" placeholder="Ej. Correr mi primera carrera de 10 km" required />
+        </label>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span>Categoría *</span>
+            <select id="gf-categoria" required>
+              <option value="Salud">Salud</option>
+              <option value="Finanzas">Finanzas</option>
+              <option value="Carrera">Carrera</option>
+              <option value="Aprendizaje">Aprendizaje</option>
+              <option value="Relaciones">Relaciones</option>
+              <option value="Creatividad">Creatividad</option>
+              <option value="Bienestar">Bienestar</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Fecha límite *</span>
+            <input type="date" id="gf-fecha" value="2027-12-31" required />
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Color</span>
+          <div class="color-picker" id="gf-colors"></div>
+        </div>
+
+        <label class="field">
+          <span>¿Por qué me importa? *</span>
+          <textarea id="gf-porque" rows="3" maxlength="300" placeholder="Tu motivo real para mantenerte firme cuando bajen las ganas..." required></textarea>
+        </label>
+
+        <label class="field" id="gf-habit-wrap">
+          <span>Hábito semanal concreto (opcional)</span>
+          <input type="text" id="gf-habito" maxlength="100" placeholder="Ej. Entrenar 3 veces por semana" />
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="modal-goal-form">Cancelar</button>
+          <button class="btn btn-primary" type="submit" id="gf-submit">Guardar meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Goal Detail -->
+  <div class="modal-backdrop hidden" id="modal-goal-detail" role="dialog" aria-modal="true" aria-labelledby="gd-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-head">
+        <div class="goal-dot-title">
+          <span class="color-dot" id="gd-dot"></span>
+          <h3 id="gd-title">Meta</h3>
+        </div>
+        <button class="icon-btn sm" type="button" data-close="modal-goal-detail" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body" id="gd-body">
+        <div class="gd-hero">
+          <div class="gd-ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">
+              <circle class="ring-track" cx="48" cy="48" r="40" />
+              <circle class="ring-progress" id="gd-ring-circle" cx="48" cy="48" r="40" />
+            </svg>
+            <div class="hero-ring-center">
+              <span class="hero-percent xs" id="gd-percent">0%</span>
+            </div>
+          </div>
+          <div class="gd-meta-info">
+            <div class="badge-row">
+              <span class="meta-badge" id="gd-category">Categoría</span>
+              <span class="streak-pill" id="gd-streak">🔥 0 sem</span>
+            </div>
+            <p class="gd-deadline" id="gd-deadline"></p>
+            <p class="gd-why" id="gd-why"></p>
+          </div>
+        </div>
+
+        <div class="gd-quick-actions">
+          <button class="btn btn-accent btn-sm" id="gd-btn-checkin" type="button">Check-in semanal</button>
+          <button class="btn btn-ghost btn-sm" id="gd-btn-edit" type="button">Editar</button>
+          <button class="btn btn-danger-ghost btn-sm" id="gd-btn-delete" type="button">Eliminar</button>
+        </div>
+
+        <!-- Habit Section -->
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4>Hábito semanal</h4>
+            <button class="link-btn" id="gd-btn-edit-habit" type="button">Configurar</button>
+          </div>
+          <div id="gd-habit-view"></div>
+        </div>
+
+        <!-- Milestones Section -->
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4>Hitos</h4>
+            <span class="muted-sm" id="gd-milestones-count">0/0</span>
+          </div>
+          <form id="gd-milestone-form" class="inline-form">
+            <input type="text" id="gd-milestone-input" maxlength="90" placeholder="Nuevo hito concreto..." />
+            <button class="btn btn-primary btn-sm" type="submit">Añadir</button>
+          </form>
+          <ul class="milestone-list" id="gd-milestones-list"></ul>
+        </div>
+
+        <!-- Goal Chart -->
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h4>Evolución</h4>
+            <span class="muted-sm">Check-ins registrados</span>
+          </div>
+          <div id="gd-chart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Habit Editor -->
+  <div class="modal-backdrop hidden" id="modal-habit" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h3 id="habit-modal-title">Hábito semanal</h3>
+        <button class="icon-btn sm" type="button" data-close="modal-habit" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="habit-form" class="modal-body">
+        <label class="field">
+          <span>Acción concreta cada semana</span>
+          <input type="text" id="hf-desc" maxlength="100" placeholder="Ej. Leer 30 minutos" required />
+        </label>
+        <label class="field">
+          <span>Días objetivo por semana (1–7)</span>
+          <input type="number" id="hf-freq" min="1" max="7" value="3" required />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close="modal-habit">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar hábito</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Backup & Settings -->
+  <div class="modal-backdrop hidden" id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h3 id="backup-title">Respaldo y ajustes</h3>
+        <button class="icon-btn sm" type="button" data-close="modal-backup" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-card">
+          <h4>Recordatorio semanal</h4>
+          <label class="field" style="margin-top:8px;">
+            <span>Día preferido de check-in</span>
+            <select id="cfg-checkin-day">
+              <option value="0">Domingo</option>
+              <option value="1">Lunes</option>
+              <option value="2">Martes</option>
+              <option value="3">Miércoles</option>
+              <option value="4">Jueves</option>
+              <option value="5">Viernes</option>
+              <option value="6">Sábado</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sub-card">
+          <h4>Respaldo local JSON</h4>
+          <p class="muted-sm" style="margin:6px 0 12px;">Todo se guarda en este dispositivo (IndexedDB). Exporta una copia cuando quieras.</p>
+          <div class="stack-btns">
+            <button class="btn btn-primary btn-block" id="btn-export-json" type="button">Exportar respaldo JSON</button>
+            <label class="btn btn-ghost btn-block file-btn">
+              Importar respaldo JSON
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="sub-card danger-zone">
+          <h4>Zona de precaución</h4>
+          <p class="muted-sm" style="margin:6px 0 12px;">Esta acción borra todos los datos locales de este dispositivo.</p>
+          <button class="btn btn-danger-ghost btn-block" id="btn-reset-all" type="button">Borrar todos mis datos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm -->
+  <div class="modal-backdrop hidden" id="modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h3 id="confirm-title">Confirmar acción</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="confirm-msg"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="confirm-cancel">Cancelar</button>
+          <button class="btn btn-danger" type="button" id="confirm-ok">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
